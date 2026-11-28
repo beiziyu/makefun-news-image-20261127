@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>News image renderer</title>
+<style>body{margin:0;background:#888;font-family:sans-serif}canvas{display:block;margin:0 auto;background:#fff}#dl{display:block;text-align:center;padding:12px;font-size:18px}</style></head>
+<body>
+<canvas id="c" width="1024" height="768"></canvas>
+<a id="dl" href="#" download="entry.png">Download entry.png (1024x768)</a>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d');
+var stories=[
+ ['WORLD','#c41e5a','US SAYS IT DISABLED AN IRAN BLOCKADE EFFORT','Washington reports action at sea as tensions remain high in the region.'],
+ ['MARKETS','#0078b4','BLACK FRIDAY OPENS THE HOLIDAY SHOPPING SEASON','Retailers offer deep discounts and shoppers line up for the biggest sale day.'],
+ ['EUROPE','#008c5a','LEADERS FOCUS ON ENERGY AND SECURITY','Governments discuss power supplies and defence spending ahead of winter.'],
+ ['ASIA','#c87800','TECH AND TRADE LEAD THE REGION\'S NEWS','Chipmakers and exporters report strong demand as markets watch growth.'],
+ ['CLIMATE','#5a3ca0','CITIES PREPARE FOR WINTER STORMS','Forecasters warn of cold and heavy rain as crews ready roads and shelters.'],
+ ['SPORT','#005a8c','WEEKEND FIXTURES DRAW GLOBAL FANS','Top leagues play key matches as supporters follow scores around the world.']
+];
+function wrap(t, maxW){var w=t.split(' '),lines=[],cur='';for(var i=0;i<w.length;i++){var n=cur?cur+' '+w[i]:w[i];if(x.measureText(n).width<=maxW){cur=n}else{if(cur)lines.push(cur);cur=w[i];}}if(cur)lines.push(cur);return lines;}
+x.fillStyle='#101840';x.fillRect(0,0,1024,110);
+x.fillStyle='#c41e5a';x.fillRect(0,110,1024,6);
+x.fillStyle='#fff';x.font='bold 44px sans-serif';x.fillText('FRIDAY 27 NOVEMBER 2026',32,58);
+x.font='24px sans-serif';x.fillStyle='#c8d2eb';x.fillText('THE WORLD IN ONE IMAGE',32,94);
+x.fillStyle='#fff';x.fillText('SIX STORIES',760,94);
+for(var i=0;i<6;i++){
+ var col=i%2,row=Math.floor(i/2),bx=16+col*504,by=140+row*196;
+ x.fillStyle='#fff';x.fillRect(bx,by,488,172);
+ x.fillStyle=stories[i][1];x.fillRect(bx,by,488,8);x.fillRect(bx,by+8,2,164);
+ x.fillStyle=stories[i][1];x.font='bold 22px sans-serif';x.fillText(stories[i][0],bx+20,by+42);
+ x.fillStyle='#121830';x.font='bold 26px sans-serif';
+ var hl=wrap(stories[i][2],448),yy=by+78;
+ for(var j=0;j<hl.length;j++){x.fillText(hl[j],bx+20,yy);yy+=32;}
+ x.fillStyle='#5a6070';x.font='19px sans-serif';
+ var dl=wrap(stories[i][3],448);yy=by+138;
+ for(var k=0;k<dl.length;k++){x.fillText(dl[k],bx+20,yy);yy+=24;}
+}
+x.fillStyle='#101840';x.fillRect(0,728,1024,40);
+x.fillStyle='#fff';x.font='20px sans-serif';x.fillText('SUMMARY OF REPORTS FROM 27 NOVEMBER 2026 - ONE IMAGE, SIX STORIES',32,754);
+document.getElementById('dl').addEventListener('click',function(e){this.href=cv.toDataURL('image/png');});
+</script></body></html>
