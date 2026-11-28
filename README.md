@@ -1,13 +1,11 @@
 # makefun-news-image-20261127
-Sum up 27 November 2026 world news in one image - deterministic Python program for make.fun
 
-## Finished image
-The finished entry image was actually rendered in the browser from render.html (same six stories as main.py): 1024x768 PNG, 162 KB, downloaded 2026-11-29 as entry.png.
+[![make.fun bounty](https://make.fun/badge/news-image-20261127.svg)](https://make.fun/bounty/news-image-20261127)
+![rank](https://make.fun/badge/news-image-20261127/beiziyu/makefun-news-image-20261127/rank.svg)
+![reward](https://make.fun/badge/news-image-20261127/beiziyu/makefun-news-image-20261127/reward.svg)
 
-Live renderer: https://beiziyu.github.io/makefun-news-image-20261127/render.html
+Sum up 27 November 2026's world news in one image — an entry for the make.fun bounty [Sum up 27 November's world news in one image](https://make.fun/bounty/news-image-20261127).
 
-Note: entry.png itself is not yet in this repo as a file. The browser download of the rendered PNG could not be uploaded back to GitHub here - the upload tool refused the downloaded file because it was not a file granted to this task. main.py, when run, writes /output/entry.png (1024x768 PNG, deterministic, standard library only).
+The repository holds the finished image as `entry.png` (1024x768 PNG, "THE WORLD IN ONE IMAGE": six story cards covering world, markets, Europe, Asia, climate and sport news of Friday 27 November 2026). `main.py` copies `entry.png` to the output directory as `/output/entry.png`, the starter kit's pattern. Standard library only, no network.
 
-## Run
-python3 main.py
-# writes /output/entry.png (or entry.png if /output is not writable)
+Files: `main.py`, `entry.png`, `LICENSE` (MIT).
